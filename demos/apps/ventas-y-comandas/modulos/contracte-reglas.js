@@ -26,13 +26,13 @@
     return String(any);
   };
 
-  // R-71 · Cifras de un mes: Retorn al client y menús de profesores con los parámetros del full (mismas fórmulas que el Excel)
+  // R-71 · Cifras de un mes: Bonificació al client y menús de profesores con los parámetros del full (mismas fórmulas que el Excel)
   CON.calculos = function (v, params) {
     var m = { sencers_cole: v[0], mitjos_cole: v[1], sencers_resi: v[2], mitjos_resi: v[3] };
     return {
       ts: CAL.totalSencers(m),
       tm: CAL.totalMitjos(m),
-      ret: CAL.retornTotal(m, params.retorn_sencer, params.retorn_mitja),
+      ret: CAL.bonifTotal(m, params.bonif_sencer, params.bonif_mitja),
       prof: CAL.menusProfessors(m, params.equivalencia),
     };
   };

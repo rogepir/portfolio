@@ -3,7 +3,7 @@
    Flujo: 1 tria el producte → 2 omple les dades → 3 revisa la ronda → 4 genera l'Excel.
    Reglas que viven aquí (la lógica es de ACT; la pantalla solo la enseña y la llama):
    R-27 anadir() y el aviso de ronda plena · R-28 generar() toma la ronda siguiente SOLO cuando el archivo ya está descargado ·
-   R-32.1 sin valor por defecto: tras añadir, Incloure/Excloure se vuelve a dejar sin elegir · R-36 el último centro se recuerda por su CECO ·
+   R-32.1 sin valor por defecto: tras añadir, Incloure/Excloure se vuelve a dejar sin elegir · R-36 el último centro se recuerda por su código de centro ·
    R-41 la ficha avisa en amarillo del precio 0 · R-44 beforeunload con la ronda a medias · R-45 aviso permanente de los títulos provisionales. */
 (function () {
   'use strict';
@@ -46,9 +46,9 @@
       rec = ACT.centroRecordado(alm.leer(CLAVE_CENTRO, null)); // R-36: lo guardado pasa otra vez por la lista
     sel.appendChild(BR.el('option', { value: '', text: 'Tria un centre…' }));
     ACT.CENTROS.forEach(function (c) {
-      sel.appendChild(BR.el('option', { value: c.ceco, text: ACT.descripcionCentro(c) }));
+      sel.appendChild(BR.el('option', { value: c.codigo, text: ACT.descripcionCentro(c) }));
     });
-    sel.value = rec ? rec.ceco : '';
+    sel.value = rec ? rec.codigo : '';
   }
 
   /* ---------- Ficha del producto (R-41) ---------- */
@@ -161,7 +161,7 @@
   }
   function generar() {
     if (G.generando || !ACT.hayPendiente(G.ronda)) return;
-    var res = ACT.generar(G.ronda, centroActual() ? centroActual().ceco : '', new Date());
+    var res = ACT.generar(G.ronda, centroActual() ? centroActual().codigo : '', new Date());
     if (!res.ok) {
       G.mensajes = motivosAMensajes(res.motivos);
       refrescar();
@@ -345,7 +345,7 @@
         nota: n >= ACT.MAX_PRODUCTOS ? 'ronda plena' : "n'hi caben " + (ACT.MAX_PRODUCTOS - n) + ' més',
       },
       { etiqueta: 'Incloure / Excloure', valor: nInc + ' / ' + (n - nInc), nota: 'INCLUIR / EXCLUIR' },
-      { etiqueta: 'Centre', valor: centro ? centro.ceco : '–', nota: centro ? centro.nombre : 'cap triat' },
+      { etiqueta: 'Centre', valor: centro ? centro.codigo : '–', nota: centro ? centro.nombre : 'cap triat' },
       {
         etiqueta: 'Avisos',
         valor: String(av.length),
@@ -364,9 +364,8 @@
           "No hi ha cap tarifa carregada (falta datos/tarifa.js): no es pot triar cap producte. Carrega-la des del generador d'escandalls (Configuració).",
         ),
       );
-    /* web: aviso interno oculto en la demo pública */
     $('#info-centre').textContent = centro
-      ? 'Codi ' + centro.ceco + " · descripció a l'Excel: " + ACT.descripcionCentro(centro)
+      ? 'Codi ' + centro.codigo + " · descripció a l'Excel: " + ACT.descripcionCentro(centro)
       : "Surt a totes les files de l'Excel.";
     $('#n-ronda').textContent = n ? nProductos(n) + ' de ' + ACT.MAX_PRODUCTOS : '';
     var za = BR.vaciar($('#avisos-ronda'));
@@ -387,7 +386,6 @@
       );
     else zr.appendChild(BR.el('p', { class: 'mut', text: 'Encara no hi ha res per generar.' }));
     var ze = BR.vaciar($('#avisos-excel'));
-    /* web: aviso interno oculto en la demo pública */
     G.mensajes.forEach(function (m) {
       ze.appendChild(aviso(m.gravedad, m.texto));
     });

@@ -23,7 +23,7 @@
   LIM.MAX_UNIDADES_TEXTO = 20; // S-09 · «2 GALETES» en el esmorzar: más de 20 unidades de un extra al día no es creíble
   LIM.MAX_EXTRA_SETMANAL = 100; // S-09 · unidades de XOCOLATINA / BOLLITO / XOCOLATA / PASTA por semana y residente
   LIM.MAX_PREU = 1000; // S-10 · €/unidad de un extra del tarifario o precio genérico (valores habituales: de unos céntimos a pocos euros)
-  LIM.MAX_PARAM_CALCUL = 100; // S-10 · retorn por menú y equivalència del full Calcul (valores habituales: menos de 1 €)
+  LIM.MAX_PARAM_CALCUL = 100; // S-10 · bonificación por menú y equivalència del full Calcul (valores habituales: menos de 1 €)
   LIM.MAX_CIFRA_MES = 1000000; // S-10 · menús de un mes en una celda del full Calcul
   LIM.ANY_MIN = 2000; // S-08 y S-10 · fechas creíbles (y año del esmorzar): de 2000 a 2100
   LIM.ANY_MAX = 2100;

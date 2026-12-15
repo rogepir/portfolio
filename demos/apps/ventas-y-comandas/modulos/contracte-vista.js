@@ -7,7 +7,7 @@
 
   var C = window.COMUN,
     CONV = {},
-    PARAMS_DEFECTE = { retorn_sencer: 1, retorn_mitja: 1, equivalencia: 0.5 };
+    PARAMS_DEFECTE = { bonif_sencer: 1, bonif_mitja: 1, equivalencia: 0.5 };
   CONV.CLAVES = ['sc', 'mc', 'sr', 'mr']; // columnas de entrada del full: sencers Cole, mitjos Cole, sencers Resi, mitjos Resi
 
   CONV.kc = function (p) {
@@ -168,7 +168,7 @@
           'Mitjos Resi',
           'Total sencers',
           'Total mitjos',
-          'Retorn al client',
+          'Bonificació al client',
           'Menús professors',
           'Estat al full',
         ],
@@ -207,7 +207,7 @@
     if (!est.calculs.length)
       avisos.push([
         'info',
-        "Carrega el full Calcul de l'any de contracte per veure l'acumulat i poder-lo actualitzar. Mentrestant, el retorn i els menús de professors usen les tarifes habituals (1 / 1 / 0,5).",
+        "Carrega el full Calcul de l'any de contracte per veure l'acumulat i poder-lo actualitzar. Mentrestant, la bonificació i els menús de professors usen les tarifes habituals (1 / 1 / 0,5).",
       ]);
     avisos.forEach(function (a) {
       pintaAviso(cont, a);
@@ -245,7 +245,7 @@
       cont.appendChild(kp);
       BR.kpis(kp, [
         {
-          etiqueta: 'Retorn al client acumulat',
+          etiqueta: 'Bonificació al client acumulat',
           valor: C.eur(r.total.ret),
           nota: r.mesos_omplerts + ' mesos amb xifres',
         },
@@ -308,7 +308,7 @@
             'Mitjos Resi',
             'Total sencers',
             'Total mitjos',
-            'Retorn al client',
+            'Bonificació al client',
             'Menús professors',
           ],
           fl,

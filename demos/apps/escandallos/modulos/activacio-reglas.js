@@ -39,7 +39,7 @@
   ];
   ACT.CABECERA_CARGA = ['Código artículo', 'Zona', 'Código proveedor', 'Fecha inicio', 'Fecha fin', 'Acción'];
 
-  // R-35 · centros de demostración (inventados; el código «CECO» tiene la forma DEMO-nn). Solo nombre, código y sociedad: ningún dato de persona.
+  // R-35 · centros de demostración (inventados; el código de centro tiene la forma DEMO-nn). Solo nombre, código y sociedad: ningún dato de persona.
   // La sociedad se guarda por si acaso; no se escribe en el Excel.
   ACT.CENTROS = Object.freeze(
     [
@@ -53,7 +53,7 @@
       ['Colegio Cumbres de Cartón (demo)', 'DEMO-08', 'Sociedad Demo A'],
       ['Centro Isla de Papel (demo)', 'DEMO-09', 'Sociedad Demo A'],
     ].map(function (c) {
-      return Object.freeze({ nombre: c[0], ceco: c[1], sociedad: c[2] });
+      return Object.freeze({ nombre: c[0], codigo: c[1], sociedad: c[2] });
     }),
   );
 
@@ -284,22 +284,22 @@
 
   /* ---------- R-35 / R-36 · centro ---------- */
   ACT.descripcionCentro = function (c) {
-    return c.nombre + ' ' + c.ceco;
-  }; // nombre + espacio + CECO, como en la solicitud
-  // Se busca por CECO exacto (sin distinguir mayúsculas). Lo que no está en la lista, o no es texto, no existe.
-  ACT.buscarCentro = function (ceco) {
-    var s = limpiar(ceco).toUpperCase();
+    return c.nombre + ' ' + c.codigo;
+  }; // nombre + espacio + código de centro, como en la solicitud
+  // Se busca por código de centro exacto (sin distinguir mayúsculas). Lo que no está en la lista, o no es texto, no existe.
+  ACT.buscarCentro = function (codigo) {
+    var s = limpiar(codigo).toUpperCase();
     for (var i = 0; i < ACT.CENTROS.length; i++)
-      if (s !== '' && ACT.CENTROS[i].ceco === s) return ACT.CENTROS[i];
+      if (s !== '' && ACT.CENTROS[i].codigo === s) return ACT.CENTROS[i];
     return null;
   };
   // Lo que se guarda como «último centro» y lo que se lee al volver: siempre pasa por la lista. Un valor guardado raro o viejo = ningún centro.
   ACT.centroRecordado = function (guardado) {
     return ACT.buscarCentro(guardado);
   };
-  ACT.valorARecordar = function (ceco) {
-    var c = ACT.buscarCentro(ceco);
-    return c ? c.ceco : null;
+  ACT.valorARecordar = function (codigo) {
+    var c = ACT.buscarCentro(codigo);
+    return c ? c.codigo : null;
   };
 
   /* ---------- R-38 / R-39 · nombre del archivo ---------- */
@@ -320,7 +320,7 @@
   /* ---------- R-28 / R-29 / R-33 / R-34 / R-40 · generar ---------- */
   // Devuelve las dos hojas como filas de texto + el nombre del archivo + la ronda que toca DESPUÉS (vacía).
   // Quien llama toma `rondaSiguiente` solo cuando el archivo ya se ha construido y descargado. Si algo falla, rondaSiguiente es la ronda que entró: no se pierde nada.
-  ACT.generar = function (ronda, ceco, hoy) {
+  ACT.generar = function (ronda, codigo, hoy) {
     var motivos = [];
     if (!Array.isArray(ronda)) ronda = ACT.rondaVacia();
     function fallo(ms) {
@@ -329,7 +329,7 @@
     if (ronda.length === 0) return fallo([mot('VACIA', 'No hi ha cap producte a la ronda.')]);
     if (ronda.length > ACT.MAX_PRODUCTOS)
       return fallo([mot('TOPE', 'La ronda té més de ' + ACT.MAX_PRODUCTOS + ' productes.')]);
-    var centro = ACT.buscarCentro(ceco),
+    var centro = ACT.buscarCentro(codigo),
       arch = ACT.nombreArchivo(hoy),
       vistos = {},
       filas = [];
@@ -346,9 +346,9 @@
       var k = clave(v.linea);
       if (vistos[k]) motivos.push(mot('REPETIDO', 'Article repetit a la ronda.', { linea: i + 1 }));
       vistos[k] = true;
-      // R-34: el CECO y su descripción van en TODAS las filas, no solo en la primera. R-33: una fila por producto.
+      // R-34: el código de centro y su descripción van en TODAS las filas, no solo en la primera. R-33: una fila por producto.
       filas.push([
-        centro ? centro.ceco : '',
+        centro ? centro.codigo : '',
         centro ? ACT.descripcionCentro(centro) : '',
         v.linea.cod_proveedor,
         v.linea.proveedor,

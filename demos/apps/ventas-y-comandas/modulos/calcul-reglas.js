@@ -1,7 +1,7 @@
 /* =====================================================================
    REGLAS · Càlcul de menús: full anual de contabilidad (R-60 … R-66; R-73 lee el full del año de contrato)
    Lógica pura. El Excel calcula, a partir de cuatro cifras por mes (Sencers/Mitjos × Cole/Residència,
-   las celdas azules, que son las ÚNICAS que se escriben), el «Retorn al client» y los «Menús professors».
+   las celdas azules, que son las ÚNICAS que se escriben), la «Bonificació al client» y los «Menús professors».
    La escritura sobre el libro real está en xlsx-parche.js (cambia solo esas celdas del XML y deja fórmulas y formato intactos).
    ===================================================================== */
 (function () {
@@ -15,11 +15,11 @@
   // 4 cifras (celdas azules) están en C–F, localizadas por la cabecera del full, no por letra fija.
   CAL.COL_MES = 1;
   // R-60 · cada parámetro se identifica por la etiqueta de su fila. La fila de la equivalencia («1 Mitjà Menú = X Sencer») contiene
-  // a la vez «mitjà menú» y «sencer»: por eso las dos tarifas exigen también «retorn».
+  // a la vez «mitjà menú» y «sencer»: por eso las dos tarifas exigen también «bonif».
   var ETIQUETAS = [
     ['equivalencia', ['equivalència']],
-    ['retorn_sencer', ['retorn', 'sencer']],
-    ['retorn_mitja', ['retorn', 'mitjà']],
+    ['bonif_sencer', ['bonif', 'sencer']],
+    ['bonif_mitja', ['bonif', 'mitjà']],
   ];
 
   function pyRound(v) {
@@ -49,8 +49,8 @@
       ? null
       : (m.mitjos_cole || 0) + (m.mitjos_resi || 0);
   };
-  // R-61 · Retorn al client = total sencers × tarifa sencer + total mitjos × tarifa mitjà
-  CAL.retornTotal = function (m, tS, tM) {
+  // R-61 · Bonificació al client = total sencers × tarifa sencer + total mitjos × tarifa mitjà
+  CAL.bonifTotal = function (m, tS, tM) {
     var s = CAL.totalSencers(m),
       mi = CAL.totalMitjos(m);
     if (s === null && mi === null) return null;
@@ -65,7 +65,7 @@
     return [m.sencers_cole, m.mitjos_cole, m.sencers_resi, m.mitjos_resi];
   };
 
-  /* anyDelFull, mesosAmbDades, totalRetorn, totalProfessors, mes, proponCanvis, datosDelMotor, valorsEntrada y lee son del módulo antiguo «Càlcul de menús»
+  /* anyDelFull, mesosAmbDades, totalBonif, totalProfessors, mes, proponCanvis, datosDelMotor, valorsEntrada y lee son del módulo antiguo «Càlcul de menús»
      (R-60, R-63, R-64; las sustituyen R-70…R-75, ver docs/REGLAS_NEGOCIO.md). La app ya no las llama: se conservan porque las usan sus pruebas
      (C27, C28, C29). */
   CAL.anyDelFull = function (full) {
@@ -84,9 +84,9 @@
   CAL.mesosAmbDades = function (full) {
     return full.mesos.filter(CAL.mesTieneDatos);
   };
-  CAL.totalRetorn = function (full) {
+  CAL.totalBonif = function (full) {
     return full.mesos.reduce(function (s, m) {
-      return s + (CAL.retornTotal(m, full.retorn_sencer, full.retorn_mitja) || 0);
+      return s + (CAL.bonifTotal(m, full.bonif_sencer, full.bonif_mitja) || 0);
     }, 0);
   };
   CAL.totalProfessors = function (full) {
@@ -111,7 +111,7 @@
       var r = filas[f - 1];
       return r ? (r[c - 1] === undefined ? null : r[c - 1]) : null;
     }
-    var params = { retorn_sencer: 1, retorn_mitja: 1, equivalencia: 0.5 },
+    var params = { bonif_sencer: 1, bonif_mitja: 1, equivalencia: 0.5 },
       titol = X.text(celda(1, 1));
     for (var fila = 1; fila <= Math.min(13, filas.length); fila++) {
       var etq = X.text(celda(fila, CAL.COL_MES)).toLowerCase();
@@ -165,8 +165,8 @@
       nom_fitxer: nombre,
       nom_full: nomFull,
       titol: titol,
-      retorn_sencer: params.retorn_sencer,
-      retorn_mitja: params.retorn_mitja,
+      bonif_sencer: params.bonif_sencer,
+      bonif_mitja: params.bonif_mitja,
       equivalencia: params.equivalencia,
       mesos: mesos,
       fila_totals: filaTotals,
@@ -287,8 +287,8 @@
           nombre,
       );
     }
-    var params = { retorn_sencer: 1, retorn_mitja: 1, equivalencia: 0.5 },
-      porDefecto = { retorn_sencer: true, retorn_mitja: true, equivalencia: true },
+    var params = { bonif_sencer: 1, bonif_mitja: 1, equivalencia: 0.5 },
+      porDefecto = { bonif_sencer: true, bonif_mitja: true, equivalencia: true },
       titol = '';
     for (f = 1; f < hf; f++)
       for (c = 1; c <= filas[f - 1].length; c++) {
@@ -298,10 +298,10 @@
         var clave =
           n.indexOf('equival') > -1
             ? 'equivalencia'
-            : n.indexOf('retorn') > -1 && n.indexOf('mitja') > -1
-              ? 'retorn_mitja'
-              : n.indexOf('retorn') > -1 && n.indexOf('sencer') > -1
-                ? 'retorn_sencer'
+            : n.indexOf('bonif') > -1 && n.indexOf('mitja') > -1
+              ? 'bonif_mitja'
+              : n.indexOf('bonif') > -1 && n.indexOf('sencer') > -1
+                ? 'bonif_sencer'
                 : null;
         if (!clave) continue;
         for (var d = c + 1; d <= Math.min(c + 8, filas[f - 1].length); d++) {

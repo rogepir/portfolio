@@ -196,16 +196,19 @@
     );
   });
 
-  /* ================= R-34 · CECO en todas las filas · R-35 · centro ================= */
-  P('R-34: el CECO y su descripción están en TODAS las filas del libro, no solo en la primera', function () {
-    var s = filasDe(leer(generar(llena(20))).wb, 'Solicitud').slice(1);
-    eq(
-      s.filter(function (f) {
-        return f[0] === 'DEMO-08' && f[1] === 'Colegio Cumbres de Cartón (demo) DEMO-08';
-      }).length,
-      20,
-    );
-  });
+  /* ================= R-34 · código de centro en todas las filas · R-35 · centro ================= */
+  P(
+    'R-34: el código de centro y su descripción están en TODAS las filas del libro, no solo en la primera',
+    function () {
+      var s = filasDe(leer(generar(llena(20))).wb, 'Solicitud').slice(1);
+      eq(
+        s.filter(function (f) {
+          return f[0] === 'DEMO-08' && f[1] === 'Colegio Cumbres de Cartón (demo) DEMO-08';
+        }).length,
+        20,
+      );
+    },
+  );
 
   /* ================= fechas · R-31 ================= */
   P(
@@ -381,7 +384,7 @@
       true,
     );
     eq(s[5], 45, 'un texto larguísimo se queda en el máximo');
-    eq(s[0] < s[5] && s[1] > s[0], true, 'la descripción del centro es más ancha que el CECO');
+    eq(s[0] < s[5] && s[1] > s[0], true, 'la descripción del centro es más ancha que el código de centro');
   });
 
   /* ================= R-28 · lo que entra no se toca ================= */

@@ -545,9 +545,9 @@
     'M.4 · full Calcul: un paràmetre fuera de 0-100 se ignora (sale el aviso de «paràmetres per defecte») y una cifra de mes de 1e15 queda vacía y se avisa',
     function () {
       var ws = hoja([
-        ['Any contracte 2026/2027'],
-        ['Retorn per menú sencer', 1e308],
-        ['Retorn per menú mitjà', 2],
+        ['Any contracte 2026'],
+        ['Bonificació per menú sencer', 1e308],
+        ['Bonificació per menú mitjà', 2],
         CAB_CALCUL,
         ['Octubre 2026', 1e15, 5, 6, 7],
         ['Novembre 2026', 1, 2, 3, 4],
@@ -555,10 +555,10 @@
       var r = CAL.leeContracte(FX, { SheetNames: ['Calcul'], Sheets: { Calcul: ws } }, 'calcul.xlsx');
       eq(
         [
-          r.params.retorn_sencer,
-          r.params_per_defecte.retorn_sencer,
-          r.params.retorn_mitja,
-          r.params_per_defecte.retorn_mitja,
+          r.params.bonif_sencer,
+          r.params_per_defecte.bonif_sencer,
+          r.params.bonif_mitja,
+          r.params_per_defecte.bonif_mitja,
         ],
         [1, true, 2, false],
       );

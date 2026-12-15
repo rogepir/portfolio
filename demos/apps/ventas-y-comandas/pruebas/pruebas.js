@@ -341,7 +341,7 @@
       var m = { sencers_cole: 80, mitjos_cole: 10, sencers_resi: 20, mitjos_resi: 40 };
       eq(
         [
-          cerca(CAL.retornTotal(m, 1, 2), 200),
+          cerca(CAL.bonifTotal(m, 1, 2), 200),
           cerca(CAL.menusProfessors(m, 0.5), 85),
           CAL.totalSencers(m),
           CAL.totalMitjos(m),
@@ -354,7 +354,7 @@
     'R-62 (C26): un mes sin ninguna cifra no suma ni sale como relleno (retorno y profesores vacíos)',
     function () {
       var m = { sencers_cole: null, mitjos_cole: null, sencers_resi: null, mitjos_resi: null };
-      eq([CAL.retornTotal(m, 1, 2), CAL.menusProfessors(m, 0.5), CAL.mesTieneDatos(m)], [null, null, false]);
+      eq([CAL.bonifTotal(m, 1, 2), CAL.menusProfessors(m, 0.5), CAL.mesTieneDatos(m)], [null, null, false]);
     },
   );
   P(
@@ -506,55 +506,33 @@
 
   /* ---- Cambios 12/2026: año de contrato (R-70…R-75). Resultado calculado a mano ---- */
   P(
-    'R-70 (C35): el año de contrato empieza el 10/09: 09/09/2026 es del contrato 2025/26 («fins 9») y 10/09/2026 del 2026/27 («del 10»)',
+    'R-70 (C35): el año de contrato va de enero a diciembre: 31/12/2026 es del contrato 2026 y 01/01/2027 del 2027',
     function () {
       eq(
+        [CON.periodoDe('2026-12-31'), CON.periodoDe('2027-01-01')],
         [
-          CON.periodoDe('2026-09-09'),
-          CON.periodoDe('2026-09-10'),
-          CON.periodoDe('2027-09-09'),
-          CON.periodoDe('2027-09-10'),
-        ],
-        [
-          { any: 2025, clau: 'set_fin' },
-          { any: 2026, clau: 'set_ini' },
-          { any: 2026, clau: 'set_fin' },
-          { any: 2027, clau: 'set_ini' },
-        ],
-      );
-    },
-  );
-  P(
-    'R-70 (C36): octubre–diciembre son del contrato que empieza ese año; enero–agosto, del que empezó el año anterior',
-    function () {
-      eq(
-        [
-          CON.periodoDe('2026-10-01'),
-          CON.periodoDe('2026-12-31'),
-          CON.periodoDe('2027-01-01'),
-          CON.periodoDe('2027-08-31'),
-        ],
-        [
-          { any: 2026, clau: '10' },
           { any: 2026, clau: '12' },
-          { any: 2026, clau: '1' },
-          { any: 2026, clau: '8' },
+          { any: 2027, clau: '1' },
         ],
       );
     },
   );
+  P('R-70 (C36): cada mes es una fila del full; septiembre ya no se parte', function () {
+    eq(
+      [CON.periodoDe('2026-09-09'), CON.periodoDe('2026-09-10'), CON.periodoDe('2026-10-01')],
+      [
+        { any: 2026, clau: '9' },
+        { any: 2026, clau: '9' },
+        { any: 2026, clau: '10' },
+      ],
+    );
+  });
   P(
-    'R-70 (C37): las etiquetas de las filas del full: «Set 2026 (del 10)», «Novembre 2026», «Març 2027», «Set 2027 (fins 9)»',
+    'R-70 (C37): las etiquetas de las filas del full: «Gener 2026», «Setembre 2026», «Desembre 2026»',
     function () {
       eq(
-        [
-          CON.etiqueta(2026, 'set_ini'),
-          CON.etiqueta(2026, '11'),
-          CON.etiqueta(2026, '3'),
-          CON.etiqueta(2026, 'set_fin'),
-          CON.nomAny(2026),
-        ],
-        ['Set 2026 (del 10)', 'Novembre 2026', 'Març 2027', 'Set 2027 (fins 9)', '2026/2027'],
+        [CON.etiqueta(2026, '1'), CON.etiqueta(2026, '9'), CON.etiqueta(2026, '12'), CON.nomAny(2026)],
+        ['Gener 2026', 'Setembre 2026', 'Desembre 2026', '2026'],
       );
     },
   );
@@ -597,20 +575,20 @@
     ];
   }
   P(
-    'R-70 (C38): con «Fecha Entrega» en la cabecera manda esa fecha, no la de contabilización; 09/09 y 10/09 caen en años distintos',
+    'R-70 (C38): con «Fecha Entrega» en la cabecera manda esa fecha, no la de contabilización; 31/12 y 01/01 caen en años distintos',
     function () {
       var r = VEN.analizarFilas(
         [
           cab15(),
-          venta('2026-09-20', '2026-09-09', 'a@resi.demo.example', 1, -5, 'Menú Completo'),
-          venta('2026-09-20', '2026-09-10', 'b@cole.demo.example', 1, -5, 'Menú Completo'),
-          venta('2026-09-20', '2026-09-10', 'b@cole.demo.example', 2, -4, 'Medio Menú Primero'),
+          venta('2027-01-05', '2026-12-31', 'a@resi.demo.example', 1, -5, 'Menú Completo'),
+          venta('2027-01-05', '2027-01-04', 'b@cole.demo.example', 1, -5, 'Menú Completo'),
+          venta('2027-01-05', '2027-01-04', 'b@cole.demo.example', 2, -4, 'Medio Menú Primero'),
         ],
         {},
       );
       eq(r.contracte, [
-        { any: 2025, clau: 'set_fin', valors: [0, 0, 1, 0] },
-        { any: 2026, clau: 'set_ini', valors: [1, 2, 0, 0] },
+        { any: 2026, clau: '12', valors: [0, 0, 1, 0] },
+        { any: 2027, clau: '1', valors: [1, 2, 0, 0] },
       ]);
     },
   );
@@ -665,23 +643,23 @@
         null,
         null,
         null,
-        'Any contracte 2026/2027 · 10 set 2026 – 9 set 2027',
+        'Any contracte 2026 · gener – desembre 2026',
       ],
       [],
       [],
       [],
-      [null, 'PARÀMETRES', 'Retorn al client per menú sencer (€)', null, null, null, p1],
-      [null, null, 'Retorn al client per mitjà menú (€)', null, null, null, p2],
+      [null, 'PARÀMETRES', 'Bonificació al client per menú sencer (€)', null, null, null, p1],
+      [null, null, 'Bonificació al client per mitjà menú (€)', null, null, null, p2],
       [null, null, 'Equivalència: 1 mitjà menú = x sencer', null, null, null, p3],
       [],
       [],
       [],
       [null, 'Mes', 'Sencers\nCole', 'Mitjos\nCole', 'Sencers\nResi', 'Mitjos\nResi', 'Total\nSencers'],
-      [null, 'Set 2026 (del 10)', 210, 64, 48, 60],
+      [null, 'Setembre 2026', 210, 64, 48, 60],
       [null, 'Octubre 2026', 300, 52, 55, 90],
       [null, 'Novembre 2026'],
-      [null, 'Gener 2027'],
-      [null, 'Set 2027 (fins 9)'],
+      [null, 'Gener 2026'],
+      [null, 'Desembre 2026'],
       [null, 'TOTAL ANY'],
     ];
   }
@@ -689,25 +667,22 @@
     var c = CAL.leeContracte(XLSX, libroCalcul(calcul(1, 2, 0.5)), 'x.xlsx');
     eq(
       [c.any, c.params, c.cols, c.fila_totals],
-      [2026, { retorn_sencer: 1, retorn_mitja: 2, equivalencia: 0.5 }, { sc: 3, mc: 4, sr: 5, mr: 6 }, 18],
+      [2026, { bonif_sencer: 1, bonif_mitja: 2, equivalencia: 0.5 }, { sc: 3, mc: 4, sr: 5, mr: 6 }, 18],
     );
   });
-  P(
-    'R-73 (C42): cada mes del full: su fila y sus 4 cifras (vacío = null); septiembre dos filas',
-    function () {
-      var c = CAL.leeContracte(XLSX, libroCalcul(calcul(1, 2, 0.5)), 'x.xlsx');
-      eq(
-        [c.files.set_ini, c.files['10'], c.files['11'], c.files['1'].fila, c.files.set_fin.fila],
-        [
-          { fila: 13, etiqueta: 'Set 2026 (del 10)', valors: [210, 64, 48, 60] },
-          { fila: 14, etiqueta: 'Octubre 2026', valors: [300, 52, 55, 90] },
-          { fila: 15, etiqueta: 'Novembre 2026', valors: [null, null, null, null] },
-          16,
-          17,
-        ],
-      );
-    },
-  );
+  P('R-73 (C42): cada mes del full: su fila y sus 4 cifras (vacío = null)', function () {
+    var c = CAL.leeContracte(XLSX, libroCalcul(calcul(1, 2, 0.5)), 'x.xlsx');
+    eq(
+      [c.files['9'], c.files['10'], c.files['11'], c.files['1'].fila, c.files['12'].fila],
+      [
+        { fila: 13, etiqueta: 'Setembre 2026', valors: [210, 64, 48, 60] },
+        { fila: 14, etiqueta: 'Octubre 2026', valors: [300, 52, 55, 90] },
+        { fila: 15, etiqueta: 'Novembre 2026', valors: [null, null, null, null] },
+        16,
+        17,
+      ],
+    );
+  });
   P('R-73 (C43): un Excel que no es el Calcul da un error que explica qué se esperaba', function () {
     var error = '';
     try {
@@ -727,12 +702,12 @@
   P('R-73 (C44): sin parámetros en el full se usan 1 / 1 / 0,5 y se marca que son por defecto', function () {
     var c = CAL.leeContracte(XLSX, libroCalcul(calcul(null, null, null)), 'x.xlsx');
     eq(
-      [c.params, c.params_per_defecte.retorn_sencer],
-      [{ retorn_sencer: 1, retorn_mitja: 1, equivalencia: 0.5 }, true],
+      [c.params, c.params_per_defecte.bonif_sencer],
+      [{ bonif_sencer: 1, bonif_mitja: 1, equivalencia: 0.5 }, true],
     );
   });
   P(
-    'R-72 (C45): acumulado: set 258 sencers / 124 mitjos + octubre 355 / 142 → 613 + 532 = 1145 € de retorno y 568 menús de profesores (tarifas 1 / 2, equivalencia 0,5)',
+    'R-72 (C45): acumulado: septiembre 258 sencers / 124 mitjos + octubre 355 / 142 → 613 + 532 = 1145 € de retorno y 568 menús de profesores (tarifas 1 / 2, equivalencia 0,5)',
     function () {
       var r = CON.resumen(CAL.leeContracte(XLSX, libroCalcul(calcul(1, 2, 0.5)), 'x.xlsx'), null);
       eq(
@@ -788,15 +763,15 @@
       eq(CONV.seleccionDefecto(inf), { '2026|10': false, '2026|11': true });
     },
   );
-  P('R-74 (C49): en un archivo de septiembre se marcan las dos mitades (año 2025/26 y 2026/27)', function () {
+  P('R-74 (C49): en un archivo de enero con entregas del 30/12, solo se marca enero (año 2027)', function () {
     var inf = {
-      mes_predominant: [2026, 9],
+      mes_predominant: [2027, 1],
       contracte: [
-        { any: 2025, clau: 'set_fin', valors: [1, 0, 0, 0] },
-        { any: 2026, clau: 'set_ini', valors: [2, 0, 0, 0] },
+        { any: 2026, clau: '12', valors: [1, 0, 0, 0] },
+        { any: 2027, clau: '1', valors: [2, 0, 0, 0] },
       ],
     };
-    eq(CONV.seleccionDefecto(inf), { '2025|set_fin': true, '2026|set_ini': true });
+    eq(CONV.seleccionDefecto(inf), { '2026|12': false, '2027|1': true });
   });
   P(
     'R-74 (C50): solo se escriben en el full las filas marcadas y del año de contrato de ese full',
@@ -806,17 +781,17 @@
         files: {
           10: { valors: [1, 1, 1, 1] },
           11: { valors: [2, 2, 2, 2] },
-          set_ini: { valors: [0, 0, 0, 0] },
+          9: { valors: [0, 0, 0, 0] },
         },
       };
       var inf = {
         contracte: [
           { any: 2026, clau: '10', valors: [5, 5, 5, 5] },
           { any: 2026, clau: '11', valors: [6, 6, 6, 6] },
-          { any: 2025, clau: 'set_fin', valors: [7, 7, 7, 7] },
+          { any: 2025, clau: '12', valors: [7, 7, 7, 7] },
         ],
       };
-      eq(CONV.nuevosDe(calc, inf, { '2026|10': false, '2026|11': true, '2025|set_fin': true }), {
+      eq(CONV.nuevosDe(calc, inf, { '2026|10': false, '2026|11': true, '2025|12': true }), {
         11: [6, 6, 6, 6],
       });
     },

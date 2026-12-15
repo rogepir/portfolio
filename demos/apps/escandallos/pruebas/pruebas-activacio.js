@@ -1,4 +1,4 @@
-/* Casos de prueba · Activación de producto (F-2c), parte 1: ronda, fechas, incluir/excluir, filas y CECO (R-27 … R-34).
+/* Casos de prueba · Activación de producto (F-2c), parte 1: ronda, fechas, incluir/excluir, filas y código de centro (R-27 … R-34).
    Todos los datos son INVENTADOS. Los resultados esperados están escritos a mano a partir de docs/REGLAS_NEGOCIO.md (R-27 … R-45)
    (nunca copiados de lo que devuelve el código). La parte 2 está en pruebas-activacio-salida.js y comparte las ayudas de aquí. */
 (function () {
@@ -351,17 +351,20 @@
     },
   );
 
-  /* ================= R-34 · el CECO en todas las filas ================= */
-  P('R-34: el CECO y su descripción salen en TODAS las filas, no solo en la primera', function () {
-    var f = ACT.generar(llena(20), 'DEMO-08', HOY).hojas[0].filas.slice(1);
-    eq(f.length, 20);
-    eq(
-      f.filter(function (x) {
-        return x[0] === 'DEMO-08' && x[1] === 'Colegio Cumbres de Cartón (demo) DEMO-08';
-      }).length,
-      20,
-    );
-  });
+  /* ================= R-34 · el código de centro en todas las filas ================= */
+  P(
+    'R-34: el código de centro y su descripción salen en TODAS las filas, no solo en la primera',
+    function () {
+      var f = ACT.generar(llena(20), 'DEMO-08', HOY).hojas[0].filas.slice(1);
+      eq(f.length, 20);
+      eq(
+        f.filter(function (x) {
+          return x[0] === 'DEMO-08' && x[1] === 'Colegio Cumbres de Cartón (demo) DEMO-08';
+        }).length,
+        20,
+      );
+    },
+  );
   // OJO: los títulos de abajo están escritos a mano (los del plan inicial). Si llega la plantilla definitiva y las cabeceras bailan, se cambian las constantes ACT.CABECERA_* y esta prueba.
   P('R-34/R-40: un caso de ejemplo (3 líneas) sale tal cual, con datos inventados', function () {
     var r = ACT.rondaVacia();

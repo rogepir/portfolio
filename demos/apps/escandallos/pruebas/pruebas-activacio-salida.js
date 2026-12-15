@@ -13,11 +13,11 @@
     HOY = T.HOY;
 
   /* ================= R-35 / R-36 · centros ================= */
-  P('R-35: hay 9 centros, con CECO único y con la forma DEMO-nn', function () {
+  P('R-35: hay 9 centros, con código de centro único y con la forma DEMO-nn', function () {
     eq(ACT.CENTROS.length, 9);
     eq(
       ACT.CENTROS.map(function (c) {
-        return c.ceco;
+        return c.codigo;
       }).filter(function (c, i, a) {
         return a.indexOf(c) === i;
       }).length,
@@ -26,51 +26,54 @@
     );
     eq(
       ACT.CENTROS.filter(function (c) {
-        return !/^DEMO-\d{2}$/.test(c.ceco);
+        return !/^DEMO-\d{2}$/.test(c.codigo);
       }).length,
       0,
     );
   });
-  P('R-35: los 9 centros son los de la lista de demostración, con su CECO y su sociedad', function () {
-    eq(
-      ACT.CENTROS.map(function (c) {
-        return [c.nombre, c.ceco, c.sociedad];
-      }),
-      [
-        ['Residencia Los Almendros (demo)', 'DEMO-01', 'Sociedad Demo A'],
-        ['Colegio Río Claro (demo)', 'DEMO-02', 'Sociedad Demo A'],
-        ['Centro de Día Villa Ficticia (demo)', 'DEMO-03', 'Sociedad Demo A'],
-        ['Residencia Campo de Estrellas (demo)', 'DEMO-04', 'Sociedad Demo A'],
-        ['Colegio Monte Imaginario (demo)', 'DEMO-05', 'Sociedad Demo B'],
-        ['Comedor Valle de Mentira (demo)', 'DEMO-06', 'Sociedad Demo B'],
-        ['Residencia Playa Inventada (demo)', 'DEMO-07', 'Sociedad Demo B'],
-        ['Colegio Cumbres de Cartón (demo)', 'DEMO-08', 'Sociedad Demo A'],
-        ['Centro Isla de Papel (demo)', 'DEMO-09', 'Sociedad Demo A'],
-      ],
-    );
-  });
   P(
-    'R-35: la descripción es nombre + un espacio + CECO («Colegio Cumbres de Cartón (demo) DEMO-08»), sin espacios sobrantes',
+    'R-35: los 9 centros son los de la lista de demostración, con su código de centro y su sociedad',
+    function () {
+      eq(
+        ACT.CENTROS.map(function (c) {
+          return [c.nombre, c.codigo, c.sociedad];
+        }),
+        [
+          ['Residencia Los Almendros (demo)', 'DEMO-01', 'Sociedad Demo A'],
+          ['Colegio Río Claro (demo)', 'DEMO-02', 'Sociedad Demo A'],
+          ['Centro de Día Villa Ficticia (demo)', 'DEMO-03', 'Sociedad Demo A'],
+          ['Residencia Campo de Estrellas (demo)', 'DEMO-04', 'Sociedad Demo A'],
+          ['Colegio Monte Imaginario (demo)', 'DEMO-05', 'Sociedad Demo B'],
+          ['Comedor Valle de Mentira (demo)', 'DEMO-06', 'Sociedad Demo B'],
+          ['Residencia Playa Inventada (demo)', 'DEMO-07', 'Sociedad Demo B'],
+          ['Colegio Cumbres de Cartón (demo)', 'DEMO-08', 'Sociedad Demo A'],
+          ['Centro Isla de Papel (demo)', 'DEMO-09', 'Sociedad Demo A'],
+        ],
+      );
+    },
+  );
+  P(
+    'R-35: la descripción es nombre + un espacio + código de centro («Colegio Cumbres de Cartón (demo) DEMO-08»), sin espacios sobrantes',
     function () {
       eq(ACT.descripcionCentro(ACT.buscarCentro('DEMO-08')), 'Colegio Cumbres de Cartón (demo) DEMO-08');
       ACT.CENTROS.forEach(function (c) {
         eq(
           [
-            ACT.descripcionCentro(c) === c.nombre + ' ' + c.ceco,
+            ACT.descripcionCentro(c) === c.nombre + ' ' + c.codigo,
             c.nombre === c.nombre.trim(),
             /\s{2}/.test(ACT.descripcionCentro(c)),
           ],
           [true, true, false],
-          c.ceco,
+          c.codigo,
         );
       });
     },
   );
   P(
-    'R-35: un centro solo lleva nombre, CECO y sociedad: ningún dato de persona viaja en la lista',
+    'R-35: un centro solo lleva nombre, código de centro y sociedad: ningún dato de persona viaja en la lista',
     function () {
       ACT.CENTROS.forEach(function (c) {
-        eq(Object.keys(c), ['nombre', 'ceco', 'sociedad']);
+        eq(Object.keys(c), ['nombre', 'codigo', 'sociedad']);
       });
       eq(JSON.stringify(ACT.CENTROS).toUpperCase().indexOf('RESPONSABLE'), -1);
     },
@@ -80,14 +83,17 @@
       todo = JSON.stringify(g.hojas);
     eq([todo.indexOf('Sociedad'), todo.indexOf('Demo B')], [-1, -1]);
   });
-  P('R-35: el CECO se busca exacto, sin distinguir mayúsculas ni espacios de los lados', function () {
-    eq(
-      [ACT.buscarCentro(' demo-08 ').nombre, ACT.buscarCentro('DEMO-01').nombre],
-      ['Colegio Cumbres de Cartón (demo)', 'Residencia Los Almendros (demo)'],
-    );
-  });
   P(
-    'R-35: un centro que no está en la lista no existe (vacío, parecido, nombre en vez de CECO, números, objetos)',
+    'R-35: el código de centro se busca exacto, sin distinguir mayúsculas ni espacios de los lados',
+    function () {
+      eq(
+        [ACT.buscarCentro(' demo-08 ').nombre, ACT.buscarCentro('DEMO-01').nombre],
+        ['Colegio Cumbres de Cartón (demo)', 'Residencia Los Almendros (demo)'],
+      );
+    },
+  );
+  P(
+    'R-35: un centro que no está en la lista no existe (vacío, parecido, nombre en vez de código de centro, números, objetos)',
     function () {
       [
         '',
@@ -120,15 +126,18 @@
       });
     },
   );
-  P('R-36: el último centro se recuerda por su CECO y al volver pasa otra vez por la lista', function () {
-    eq(ACT.valorARecordar('demo-06'), 'DEMO-06');
-    eq(ACT.centroRecordado('DEMO-06').nombre, 'Comedor Valle de Mentira (demo)');
-    eq(ACT.centroRecordado(ACT.valorARecordar('DEMO-09')).nombre, 'Centro Isla de Papel (demo)');
-  });
+  P(
+    'R-36: el último centro se recuerda por su código de centro y al volver pasa otra vez por la lista',
+    function () {
+      eq(ACT.valorARecordar('demo-06'), 'DEMO-06');
+      eq(ACT.centroRecordado('DEMO-06').nombre, 'Comedor Valle de Mentira (demo)');
+      eq(ACT.centroRecordado(ACT.valorARecordar('DEMO-09')).nombre, 'Centro Isla de Papel (demo)');
+    },
+  );
   P(
     'R-36: un valor guardado que no es de la lista (borrado, viejo, manipulado) = ningún centro, y nunca se elige otro por su cuenta',
     function () {
-      [null, undefined, '', 'DEMO-98', '<img src=x onerror=1>', '{"ceco":"DEMO-08"}', 42].forEach(
+      [null, undefined, '', 'DEMO-98', '<img src=x onerror=1>', '{"codigo":"DEMO-08"}', 42].forEach(
         function (v) {
           eq([String(v), ACT.centroRecordado(v), ACT.valorARecordar(v)], [String(v), null, null]);
         },
@@ -186,7 +195,7 @@
     eq(ACT.nombreArchivo(HOY), { ok: true, nombre: '2026-12-06 activacio productes.xlsx' });
     eq(ACT.generar(llena(2), 'DEMO-08', HOY).archivo, '2026-12-06 activacio productes.xlsx');
   });
-  P('R-38: el nombre no lleva el de ningún artículo, ni el CECO, ni el centro', function () {
+  P('R-38: el nombre no lleva el de ningún artículo, ni el código de centro, ni el centro', function () {
     var n = ACT.generar(llena(3), 'DEMO-07', HOY).archivo;
     eq(
       [
@@ -448,7 +457,7 @@
           ACT.CENTROS.push(1);
         }),
         lanza(function () {
-          ACT.CENTROS[0].ceco = 'X';
+          ACT.CENTROS[0].codigo = 'X';
         }),
       ],
       [true, true, true, true],
