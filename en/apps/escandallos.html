@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catering quotes · Roger Ribas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Catering quotes: a small app that cleans the purchase price list and produces the quote, the customer ticket and the internal Excel file. Demo data.">
+<meta property="og:title" content="Catering quotes · Roger Ribas">
+<meta property="og:description" content="Catering quotes: a small app that cleans the purchase price list and produces the quote, the customer ticket and the internal Excel file. Demo data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rogepir.github.io/portfolio/img/og.png">
+<meta property="og:url" content="https://rogepir.github.io/portfolio/en/apps/escandallos.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMEIwRDBFIi8+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkY1QjIzIi8+PC9zdmc+">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+
+<header class="hero band fh">
+  <nav>
+    <a class="me" href="../index.html">Roger Ribas</a>
+    <a href="../index.html#apps">Apps</a>
+    <a href="../index.html#idea">The idea</a>
+    <span class="lang" aria-label="Language"><a href="../../apps/escandallos.html" hreflang="es">ES</a> · <a href="../../ca/apps/escandallos.html" hreflang="ca">CA</a> · <b>EN</b></span>
+    <a class="cta" href="../index.html#contacto">Contact</a>
+  </nav>
+  <div class="wrap">
+    <a class="back" href="../index.html#apps">← All apps</a>
+    <h1>From a messy price list to a <em>quote in minutes</em></h1>
+    <p class="lead">Every catering event needs a quick price. The prices are in a huge Excel file that comes from another program. This app cleans it, finds the cheapest supplier and produces the quote.</p>
+    <div class="btns">
+      <a class="btn p" href="../../demos/apps/escandallos/index.html">Try the demo</a>
+      <a class="btn" href="https://github.com/rogepir/pequenas-apps-excel">Code on GitHub →</a>
+    </div>
+    <figure class="shot">
+      <img src="../../img/escandallos.png" alt="App screen: event details, quote lines with their prices, and totals" width="1300" height="1459" loading="lazy">
+      <figcaption>Screenshot with the demo price list. Products, suppliers, clients and prices are made up.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>The problem</h2>
+    <p>The purchase price list arrives as an Excel file with thousands of rows: repeated old prices, the same product from several suppliers, names with extra spaces and products without a price.</p>
+    <p>Searching it by hand is slow and easy to get wrong. If it goes wrong, you charge too little or too much, or the client ends up seeing purchase prices and margins they shouldn't see.</p>
+  </div>
+  <div>
+    <h2>What it cleans</h2>
+    <ul class="clist">
+      <li><b>31</b><span>old or repeated prices discarded: the most recent one wins</span></li>
+      <li><b>4</b><span>rows set aside (empty, totals or no supplier)</span></li>
+      <li><b>6</b><span>names fixed (extra spaces)</span></li>
+      <li><b>6</b><span>products with no price, flagged if used</span></li>
+    </ul>
+    <p class="intro" style="margin-top:12px">Demo price list figures: 186 rows that become 151 products from 9 suppliers.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it works</h2>
+  <ul class="steps">
+    <li><b>1. Load the price list</b><span>It finds the columns even if they move and shows a summary of what it cleaned.</span></li>
+    <li><b>2. Build the quote</b><span>You search for a product and see the suppliers from cheapest to most expensive. You enter quantities, staff hours and profit.</span></li>
+    <li><b>3. Produce two documents</b><span>An internal Excel file with every detail and a client receipt that only shows what is served and the total.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Technical details</h2>
+  <dl class="facts">
+    <div><dt>Technology</dt><dd>HTML, CSS and JavaScript, no server</dd></div>
+    <div><dt>Excel</dt><dd>Read and written in the browser itself</dd></div>
+    <div><dt>Installation</dt><dd>None: double-click and it works offline</dd></div>
+    <div><dt>Built with</dt><dd>AI-assisted development</dd></div>
+    <div><dt>Time saved</dt><dd>From about 30 minutes to about 10 per quote</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<section class="band contact"><div class="wrap">
+  <h2>Got an Excel file that eats up your hours?</h2>
+  <ul>
+    <li>Email: <a href="mailto:roger.ribasa@gmail.com">roger.ribasa@gmail.com</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/roger-ribas-ia">linkedin.com/in/roger-ribas-ia</a></li>
+    <li>GitHub: <a href="https://github.com/rogepir/pequenas-apps-excel">github.com/rogepir/pequenas-apps-excel</a></li>
+  </ul>
+</div></section>
+<footer>Roger Ribas · Barcelona</footer>
+
+</body>
+</html>

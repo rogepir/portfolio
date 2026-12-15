@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressupostos de càtering · Roger Ribas</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Pressupostos de càtering: una app petita que neteja la tarifa de compres i treu el pressupost, el tiquet del client i l'Excel intern. Dades de demo.">
+<meta property="og:title" content="Pressupostos de càtering · Roger Ribas">
+<meta property="og:description" content="Pressupostos de càtering: una app petita que neteja la tarifa de compres i treu el pressupost, el tiquet del client i l'Excel intern. Dades de demo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rogepir.github.io/portfolio/img/og.png">
+<meta property="og:url" content="https://rogepir.github.io/portfolio/ca/apps/escandallos.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMEIwRDBFIi8+PHJlY3QgeD0iOSIgeT0iOSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjRkY1QjIzIi8+PC9zdmc+">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Salta al contingut</a>
+
+<header class="hero band fh">
+  <nav>
+    <a class="me" href="../index.html">Roger Ribas</a>
+    <a href="../index.html#apps">Apps</a>
+    <a href="../index.html#idea">La idea</a>
+    <span class="lang" aria-label="Idioma"><a href="../../apps/escandallos.html" hreflang="es">ES</a> · <b>CA</b> · <a href="../../en/apps/escandallos.html" hreflang="en">EN</a></span>
+    <a class="cta" href="../index.html#contacto">Contacte</a>
+  </nav>
+  <div class="wrap">
+    <a class="back" href="../index.html#apps">← Totes les apps</a>
+    <h1>D'una tarifa desordenada a un <em>pressupost en minuts</em></h1>
+    <p class="lead">Per a cada esdeveniment de càtering cal donar un preu ràpid. Els preus són en un Excel enorme que surt d'un altre programa. Aquesta app el neteja, troba el proveïdor més barat i treu el pressupost.</p>
+    <div class="btns">
+      <a class="btn p" href="../../demos/apps/escandallos/index.html">Provar la demo</a>
+      <a class="btn" href="https://github.com/rogepir/pequenas-apps-excel">Codi a GitHub →</a>
+    </div>
+    <figure class="shot">
+      <img src="../../img/escandallos.png" alt="Pantalla de l'app: dades de l'esdeveniment, línies del pressupost amb els seus preus i totals" width="1300" height="1459" loading="lazy">
+      <figcaption>Captura amb la tarifa de demo. Productes, proveïdors, clients i preus inventats.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>El problema</h2>
+    <p>La tarifa de compres arriba en un Excel amb milers de files: preus antics repetits, el mateix producte en diversos proveïdors, noms amb espais de més i productes sense preu.</p>
+    <p>Buscar-hi a mà és lent i és fàcil equivocar-se. Si surt malament, es cobra de menys o de més, o el client acaba veient preus de compra i marges que no ha de veure.</p>
+  </div>
+  <div>
+    <h2>El que neteja</h2>
+    <ul class="clist">
+      <li><b>31</b><span>preus antics o repetits descartats: mana el més recent</span></li>
+      <li><b>4</b><span>files apartades (buides, de total o sense proveïdor)</span></li>
+      <li><b>6</b><span>noms corregits (espais sobrers)</span></li>
+      <li><b>6</b><span>productes sense preu, amb avís si es fan servir</span></li>
+    </ul>
+    <p class="intro" style="margin-top:12px">Xifres de la tarifa de demo: 186 files que queden en 151 productes de 9 proveïdors.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Com funciona</h2>
+  <ul class="steps">
+    <li><b>1. Carrega la tarifa</b><span>Troba les columnes encara que canviïn de lloc i ensenya un resum del que ha netejat.</span></li>
+    <li><b>2. Munta el pressupost</b><span>Busques un producte i veus els proveïdors del més barat al més car. Poses quantitats, hores de personal i benefici.</span></li>
+    <li><b>3. Treu dos documents</b><span>Un Excel intern amb tot el detall i un tiquet per al client que només ensenya el que se serveix i el total.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Fitxa tècnica</h2>
+  <dl class="facts">
+    <div><dt>Tecnologia</dt><dd>HTML, CSS i JavaScript, sense servidor</dd></div>
+    <div><dt>Excel</dt><dd>Es llegeix i s'escriu al mateix navegador</dd></div>
+    <div><dt>Instal·lació</dt><dd>Cap: doble clic i funciona sense connexió</dd></div>
+    <div><dt>Feta amb</dt><dd>Desenvolupament amb IA</dd></div>
+    <div><dt>Temps estalviat</dt><dd>D'uns 30 minuts a uns 10 per pressupost</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<section class="band contact"><div class="wrap">
+  <h2>Tens un Excel que et pren hores?</h2>
+  <ul>
+    <li>Correu: <a href="mailto:roger.ribasa@gmail.com">roger.ribasa@gmail.com</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/roger-ribas-ia">linkedin.com/in/roger-ribas-ia</a></li>
+    <li>GitHub: <a href="https://github.com/rogepir/pequenas-apps-excel">github.com/rogepir/pequenas-apps-excel</a></li>
+  </ul>
+</div></section>
+<footer>Roger Ribas · Barcelona</footer>
+
+</body>
+</html>
