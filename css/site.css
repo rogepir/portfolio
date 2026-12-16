@@ -381,3 +381,4 @@ header nav>a:not(.me):not(.cta):hover,header nav>a:not(.me):not(.cta):focus-visi
 .me2 .cifras{grid-column:1/-1;margin-top:clamp(32px,5vw,56px)}
 .pend{display:block;margin-top:6px;font-size:11px}
 .ablock.tab{grid-template-rows:auto 1fr}
+.carta .t .n{margin:16px 0 0;font-size:14px;color:#3D4247}.carta .t .n+.n{margin-top:8px;font-size:13px;color:var(--paper-2)}
